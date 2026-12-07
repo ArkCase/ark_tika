@@ -113,8 +113,10 @@ ENV PATH="${HOME_DIR}/bin:${PATH}"
 # Update local packages and install required packages
 #
 RUN --mount=type=bind,target=/src \
+    --mount=type=secret,id=ubuntu_pro_auth \
     --mount=type=secret,id=mvn_get_auth,uid=${APP_UID},gid=${APP_GID} \
     set-java "${JAVA}" && \
+    protool enable /run/secrets/ubuntu_pro_auth && \
     apt-get update && \
     DEBIAN_FRONTEND=noninteractive \
     apt-get -y install \
@@ -132,6 +134,7 @@ RUN --mount=type=bind,target=/src \
         ttf-mscorefonts-installer \
         cabextract \
       && \
+    protool disable && \
     apt-get clean -y && \
     rm -rf /var/lib/apt/lists/* && \
     chmod go-r /var/log/fontconfig* && \

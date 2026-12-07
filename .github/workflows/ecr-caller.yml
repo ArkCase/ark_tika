@@ -17,3 +17,4 @@ jobs:
       MVN_GET_ENCRYPTION_KEY: ${{ secrets.MVN_GET_ENCRYPTION_KEY }}
       MVN_GET_USERNAME: ${{ secrets.MVN_GET_USERNAME }}
       MVN_GET_PASSWORD: ${{ secrets.MVN_GET_PASSWORD }}
+      UBUNTU_PRO_TOKEN: ${{ secrets.UBUNTU_PRO_TOKEN }}
